@@ -726,6 +726,10 @@ summary:focus-visible {
   background: var(--accent-light);
 }
 
+.who__grid > .who__button--after-image {
+  display: none;
+}
+
 .who__image-main {
   top: 0;
   left: 0;
@@ -2542,6 +2546,12 @@ summary:focus-visible {
 }
 
 @media (max-width: 760px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
   .section-shell,
   .metrics__inner,
   .coverage__inner {
@@ -3084,7 +3094,6 @@ summary:focus-visible {
   }
 }
 
-@media (min-width: 1200px) {
   .testimonials.section {
     padding: 122px 0 110px;
     border-top: 3px solid var(--accent);
@@ -4279,8 +4288,6 @@ summary:focus-visible {
   .who__image-aircraft img {
     filter: brightness(0.82);
   }
-}
-
 @media (min-width: 1024px) and (max-height: 800px) {
   .site-header {
     top: 4px;
@@ -4358,7 +4365,6 @@ summary:focus-visible {
   }
 }
 
-@media (min-width: 1200px) {
   .coverage {
     background: #212629;
   }
@@ -4558,5 +4564,483 @@ summary:focus-visible {
 
   .footer__legal {
     gap: 34px;
+  }
+
+/* Responsive adaptation of the 1200px+ desktop theme */
+@media (max-width: 1199px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .section-shell,
+  .who__grid,
+  .audiences .section-shell,
+  .difference .section-shell,
+  .global .section-shell,
+  .expertise .section-shell,
+  .faq .section-shell,
+  .testimonials .section-shell,
+  .contact .section-shell,
+  .coverage__copy,
+  .final-cta__inner,
+  .footer__inner,
+  .footer__bottom-inner {
+    width: calc(100% - 40px);
+  }
+
+  .section {
+    padding-block: 70px;
+  }
+
+  .hero {
+    min-height: 720px;
+  }
+
+  .hero__content {
+    width: calc(100% - 40px);
+  }
+
+  .hero h1 {
+    max-width: 900px;
+    font-size: clamp(44px, 6vw, 64px);
+  }
+
+  .hero__content > p {
+    max-width: 760px;
+    font-size: clamp(16px, 2.2vw, 21px);
+  }
+
+  .metrics__inner {
+    width: calc(100% - 40px);
+  }
+
+  .who__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .who__copy {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .who__copy > .who__button {
+    display: none;
+  }
+
+  .who__grid > .who__button--after-image {
+    display: grid;
+    grid-column: 1;
+    grid-row: 3;
+    width: min(374px, 100%);
+    justify-self: center;
+  }
+
+  .who__copy h2 {
+    font-size: clamp(42px, 5vw, 60px);
+  }
+
+  .who__copy > p:not(.who__eyebrow),
+  .who__services li {
+    font-size: clamp(16px, 2vw, 20px);
+  }
+
+  .who__services {
+    gap: 14px;
+  }
+
+  .who__visual {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    min-height: clamp(270px, 40vw, 440px);
+  }
+
+  .who__image-main {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: clamp(240px, 36vw, 400px);
+    height: clamp(240px, 36vw, 400px);
+    transform: translate(-50%, -50%);
+  }
+
+  .who__image-secondary,
+  .who__image-aircraft {
+    display: none;
+  }
+
+  .who__image-main img {
+    filter: brightness(0.82);
+  }
+
+  .audiences .section-heading,
+  .difference__heading,
+  .global__heading,
+  .expertise__heading,
+  .testimonials__heading,
+  .contact__heading {
+    margin-bottom: 50px;
+  }
+
+  .audiences .section-heading h2,
+  .difference__tagline,
+  .global__heading h2,
+  .expertise__heading h2,
+  .testimonials__heading h2,
+  .contact__heading h2 {
+    font-size: clamp(40px, 5vw, 60px);
+  }
+
+  .audience-grid,
+  .difference-grid,
+  .region-grid,
+  .shipping-grid {
+    width: 100%;
+    margin: 0;
+  }
+
+  .audiences .audience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 28px;
+  }
+
+  .audience-card {
+    max-width: 420px;
+  }
+
+  .audience-card__copy h3 {
+    font-size: clamp(20px, 2.4vw, 24px);
+  }
+
+  .audience-card__copy p {
+    font-size: clamp(15px, 1.8vw, 17px);
+  }
+
+  .difference-card {
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1fr);
+  }
+
+  .difference-card:nth-child(even) .difference-card__image {
+    grid-column: 2;
+  }
+
+  .difference-card:nth-child(even) .difference-card__copy {
+    grid-column: 1;
+  }
+
+  .difference-card__copy h3 {
+    font-size: clamp(30px, 4vw, 46px);
+  }
+
+  .difference-card__copy p {
+    font-size: clamp(16px, 2vw, 25px);
+  }
+
+  .global-feature {
+    height: clamp(520px, 58vw, 720px);
+  }
+
+  .region-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .expertise-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+  }
+
+  .shipping-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coverage__inner {
+    width: 100%;
+  }
+
+  .coverage__copy {
+    padding-inline: 0;
+  }
+
+  .coverage__copy h2 {
+    font-size: clamp(42px, 5.5vw, 72px);
+  }
+
+  .testimonials.section {
+    padding-block: 80px;
+  }
+
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);
+  }
+
+  .final-cta__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.62fr);
+    gap: 30px;
+  }
+
+  .footer__inner {
+    grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .section-shell,
+  .who__grid,
+  .audiences .section-shell,
+  .difference .section-shell,
+  .global .section-shell,
+  .expertise .section-shell,
+  .faq .section-shell,
+  .testimonials .section-shell,
+  .contact .section-shell,
+  .coverage__copy,
+  .final-cta__inner,
+  .footer__inner,
+  .footer__bottom-inner {
+    width: calc(100% - 32px);
+  }
+
+  .section {
+    padding-block: 60px;
+  }
+
+  .hero {
+    min-height: 650px;
+  }
+
+  .hero__content {
+    width: calc(100% - 32px);
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .hero__content > p {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .hero__button {
+    min-width: 240px;
+  }
+
+  .metrics__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    min-height: 105px;
+  }
+
+  .who__grid,
+  .expertise-grid,
+  .contact__grid,
+  .final-cta__inner,
+  .footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .who__grid {
+    gap: 40px;
+  }
+
+  .who__copy {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .who__visual {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .who__eyebrow,
+  .audiences .section-heading > .audiences__eyebrow,
+  .difference__eyebrow,
+  .global__eyebrow,
+  .expertise__eyebrow,
+  .faq__eyebrow,
+  .testimonials__eyebrow,
+  .contact__eyebrow,
+  .coverage__eyebrow {
+    gap: 12px;
+  }
+
+  .who__eyebrow-icon,
+  .audiences__eyebrow-icon,
+  .difference__eyebrow-icon,
+  .global__eyebrow-icon,
+  .expertise__eyebrow-icon,
+  .faq__eyebrow-icon,
+  .testimonials__eyebrow-icon,
+  .contact__eyebrow-icon,
+  .coverage__eyebrow-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .who__copy h2,
+  .audiences .section-heading h2,
+  .difference__tagline,
+  .global__heading h2,
+  .expertise__heading h2,
+  .testimonials__heading h2,
+  .contact__heading h2,
+  .coverage__copy h2,
+  .final-cta h2 {
+    font-size: clamp(34px, 9.5vw, 48px);
+  }
+
+  .who__copy > p:not(.who__eyebrow),
+  .audiences .section-heading > p:not(.audiences__eyebrow),
+  .expertise__heading > p,
+  .final-cta__inner > div:first-child > p {
+    font-size: 16px;
+  }
+
+  .who__button {
+    width: 100%;
+  }
+
+  .who__visual {
+    min-height: clamp(220px, 62vw, 300px);
+  }
+
+  .who__image-main {
+    width: clamp(200px, 62vw, 300px);
+    height: clamp(200px, 62vw, 300px);
+  }
+
+  .audiences .audience-grid,
+  .shipping-grid,
+  .region-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audiences .audience-card,
+  .shipping-card,
+  .region-card {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .difference-card {
+    grid-template-columns: 1fr;
+  }
+
+  .difference-card:nth-child(even) .difference-card__image,
+  .difference-card:nth-child(even) .difference-card__copy {
+    grid-column: 1;
+  }
+
+  .difference-card:nth-child(even) .difference-card__image {
+    grid-row: 1;
+  }
+
+  .difference-card:nth-child(even) .difference-card__copy {
+    grid-row: 2;
+  }
+
+  .difference-card__copy {
+    text-align: left;
+  }
+
+  .difference-card:nth-child(even) .difference-card__copy {
+    text-align: left;
+  }
+
+  .difference-card__copy h3 {
+    font-size: 28px;
+  }
+
+  .difference-card__copy p {
+    font-size: 16px;
+  }
+
+  .global-feature {
+    height: 520px;
+  }
+
+  .global-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .expertise-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .assurance-list {
+    grid-template-columns: 1fr;
+  }
+
+  .coverage__copy {
+    width: 100%;
+  }
+
+  .coverage__copy h2 {
+    max-width: 620px;
+  }
+
+  .quote-form__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-map {
+    min-height: 420px;
+  }
+
+  .final-cta__inner {
+    min-height: 0;
+    padding-block: 60px;
+  }
+
+  .final-cta__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__inner {
+    min-height: 0;
+    gap: 36px;
+  }
+
+  .footer__brand {
+    padding-top: 0;
+  }
+
+  .footer__logo {
+    margin-left: 0;
+  }
+
+  .footer__bottom-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__legal {
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 1200px) {
+  .intro-track__content {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+
+  .intro-track__content > .hero {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .intro-track__content > .metrics {
+    flex: 0 0 auto;
   }
 }
