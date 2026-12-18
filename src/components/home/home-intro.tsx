@@ -1,4 +1,4 @@
-import { ArrowIcon } from "./arrow-icon";
+import { ArrowIcon } from "../ui/arrow-icon";
 
 const metrics = [
   ["50+", "Countries Served"],

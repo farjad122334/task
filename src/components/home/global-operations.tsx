@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ArrowIcon } from "./arrow-icon";
-import { regions } from "./home-data";
+import { ArrowIcon } from "../ui/arrow-icon";
+import { regions } from "../../lib/home-data";
 import { PlaneIcon } from "./home-icons";
 
 export function GlobalOperations() {

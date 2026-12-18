@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "3QNextGen | Global Logistics & Auto Parts",
   description:
     "Air freight, sea freight, and international auto spare parts distribution. Your partner in global trade.",
+  icons: {
+    icon: "/images/logo.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

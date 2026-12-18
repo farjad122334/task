@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 const navigation = [
-  { label: "Home", href: "#home" },
+  { label: "Home", href: "/#home" },
   {
     label: "Company",
     items: [
-      { label: "About Us", href: "#who-we-are" },
+      { label: "About Us", href: "/about" },
       { label: "Global Network", href: "#global-operations" },
     ],
   },
@@ -29,6 +30,23 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
+  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function cancelSubmenuClose() {
+    if (hoverCloseTimer.current) {
+      clearTimeout(hoverCloseTimer.current);
+      hoverCloseTimer.current = null;
+    }
+  }
+
+  useEffect(
+    () => () => {
+      if (hoverCloseTimer.current) {
+        clearTimeout(hoverCloseTimer.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     let previousScrollY = window.scrollY;
@@ -57,9 +75,41 @@ export function SiteHeader() {
     setOpenSubmenu(null);
   }
 
+  function handleLogoClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    closeMenu();
+
+    if (window.location.pathname !== "/") {
+      return;
+    }
+
+    event.preventDefault();
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+
   return (
     <header className={`site-header${isHeaderHidden ? " site-header--hidden" : ""}`}>
-      <a className="site-header__logo" href="#home" aria-label="3QNextGen home">
+      <a className="site-header__logo" href="/" onClick={handleLogoClick} aria-label="3QNextGen home">
         <Image src="/images/logo.svg" alt="" width={100} height={100} priority />
       </a>
       <button
@@ -89,14 +139,19 @@ export function SiteHeader() {
               key={item.label}
               onPointerEnter={(event) => {
                 if (item.items && event.pointerType === "mouse") {
+                  cancelSubmenuClose();
                   setOpenSubmenu(item.label);
                 }
               }}
               onPointerLeave={(event) => {
                 if (item.items && event.pointerType === "mouse") {
-                  setOpenSubmenu((current) =>
-                    current === item.label ? null : current,
-                  );
+                  cancelSubmenuClose();
+                  hoverCloseTimer.current = setTimeout(() => {
+                    setOpenSubmenu((current) =>
+                      current === item.label ? null : current,
+                    );
+                    hoverCloseTimer.current = null;
+                  }, 150);
                 }
               }}
             >
@@ -135,7 +190,21 @@ export function SiteHeader() {
                 <a
                   className={`site-nav__link${item.label === "Home" ? " is-current" : ""}`}
                   href={item.href}
-                  onClick={closeMenu}
+                  onClick={() => {
+                    closeMenu();
+                    if (item.label === "Home" && window.location.pathname !== "/") {
+                      return;
+                    }
+                    if (item.label === "Home" && window.location.pathname === "/") {
+                      window.history.replaceState(null, "", "/");
+                      window.scrollTo({
+                        top: 0,
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                          ? "auto"
+                          : "smooth",
+                      });
+                    }
+                  }}
                 >
                   {item.label}
                 </a>
@@ -143,13 +212,18 @@ export function SiteHeader() {
             </li>
           ))}
         </ul>
-        <a
-          className="site-nav__contact site-nav__contact--mobile"
-          href="#contact"
-          onClick={closeMenu}
-        >
-          Contact Us
-        </a>
+        <div className="site-nav__footer">
+          <a
+            className="site-nav__contact site-nav__contact--mobile"
+            href="#contact"
+            onClick={closeMenu}
+          >
+            Contact Us
+          </a>
+          <p className="site-nav__tagline">
+            Global Logistics &amp; Auto Parts Supply Partner
+          </p>
+        </div>
       </nav>
       <a
         className="site-nav__contact site-nav__contact--desktop"

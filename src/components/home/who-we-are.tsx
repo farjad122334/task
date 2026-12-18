@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { whoServices } from "./home-data";
+import { whoServices } from "../../lib/home-data";
 import { PlaneIcon } from "./home-icons";
 
 export function WhoWeAre() {

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ArrowIcon } from "./arrow-icon";
-import { audiences, differences } from "./home-data";
+import { ArrowIcon } from "../ui/arrow-icon";
+import { audiences, differences } from "../../lib/home-data";
 import { PlaneIcon } from "./home-icons";
 
 export function WhoWeServe() {
@@ -30,7 +30,7 @@ export function Difference() {
     <section className="section difference" id="difference">
       <div className="section-shell">
         <div className="section-heading section-heading--center difference__heading">
-          <p className="difference__eyebrow"><PlaneIcon className="difference__eyebrow-icon" />The <span className="difference__brand">3QNEXTGEN</span>{" "}Difference</p>
+          <p className="difference__eyebrow"><PlaneIcon className="difference__eyebrow-icon" /><span className="difference__eyebrow-text">The <span className="difference__brand">3QNEXTGEN</span> Difference</span></p>
           <h2 className="difference__tagline">Trade with Confidence. Ship with Certainty.</h2>
         </div>
         <div className="difference-grid">

@@ -1,4 +1,4 @@
-import type { CoverageIconName, ShippingIconName } from "./home-icons";
+import type { CoverageIconName, ShippingIconName } from "../components/home/home-icons";
 
 export const whoServices = ["Air freight for urgent shipments","Sea freight for bulk cargo","OEM & aftermarket auto spare parts","Middle East & global supply network","Cargo consolidation and packing","Customs & export documentation","B2B support for traders and distributors"];
 export const audiences = [
@@ -38,4 +38,28 @@ export const faqs = [
   { question: "Do you support shipments to the Middle East?", answer: "Yes, the Middle East is our primary hub. We run frequent shipments and trade lanes across the region, backed by our local logistics network and warehouse operations." },
   { question: "Can you manage documentation and customs paperwork?", answer: "Yes, we handle the full suite of documentation including commercial invoices, packing lists, customs declaration, SABER certificates, and export compliance." },
   { question: "Do you provide auto spare parts also?", answer: "Yes, we have a dedicated sourcing network for OEM and high-quality aftermarket auto spare parts, delivering them globally with complete shipping support." },
+];
+
+export const testimonials = [
+  {
+    quote:
+      "3QNEXTGEN has been our go-to supplier for Japanese auto parts for 5 years. Their pricing is consistently competitive and shipments arrive on time, every time. The dedicated account manager makes all the difference.",
+    name: "Sarah Jenkins",
+    role: "Procurement Director - Gulf Auto Distributors LLC",
+    image: "/images/avatar.png",
+  },
+  {
+    quote:
+      "Working with 3QNEXTGEN has been a great experience. Their team is knowledgeable, responsive, and always willing to help us find the right parts. We appreciate their reliability and commitment to excellent customer service.",
+    name: "Marcus Vance",
+    role: "Operations Director - AutoElite USA",
+    image: "/images/avatar-2.png",
+  },
+  {
+    quote:
+      "I have been using 3QNEXTGEN for a good few months and trades now and can safely say they are one of the best companies for your Logistics needs. They're just amazing to work with and really easily solves problems which don't even reach you due to his pro-activity.",
+    name: "Marcus Henning",
+    role: "CEO - Henning Automotive Group",
+    image: "/images/avatar-3.png",
+  },
 ];

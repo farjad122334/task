@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type FormEvent } from "react";
+import { testimonials } from "../../lib/home-data";
+import { FramedCarousel } from "../ui/framed-carousel";
 
 type Faq = {
   question: string;
@@ -33,111 +34,18 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-const testimonials = [
-  {
-    quote:
-      "3QNEXTGEN has been our go-to supplier for Japanese auto parts for 5 years. Their pricing is consistently competitive and shipments arrive on time, every time. The dedicated account manager makes all the difference.",
-    name: "Sarah Jenkins",
-    role: "Procurement Director - Gulf Auto Distributors LLC",
-    image: "/images/avatar.png",
-  },
-  {
-    quote:
-      "Working with 3QNEXTGEN has been a great experience. Their team is knowledgeable, responsive, and always willing to help us find the right parts. We appreciate their reliability and commitment to excellent customer service.",
-    name: "Marcus Vance",
-    role: "Operations Director - AutoElite USA",
-    image: "/images/avatar-2.png",
-  },
-  {
-    quote:
-      "I have been using 3QNEXTGEN for a good few months and trades now and can safely say they are one of the best companies for your Logistics needs. They're just amazing to work with and really easily solves problems which don't even reach you due to his pro-activity.",
-    name: "Marcus Henning",
-    role: "CEO - Henning Automotive Group",
-    image: "/images/avatar-3.png",
-  },
-];
-
-function TestimonialArrowIcon({
-  direction,
-}: {
-  direction: "previous" | "next";
-}) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={`testimonial__arrow-icon testimonial__arrow-icon--${direction}`}
-      viewBox="0 0 24 24"
-    >
-      <path
-        fill="currentColor"
-        d="M8.034 22.933L8 22.899l10.608-10.634L8 1.632l.034-.034h5.319L24 12.264L13.353 22.931z"
-      />
-      <path fill="currentColor" d="M0 10.488h18.666v3.555H0z" />
-    </svg>
-  );
-}
-
 export function TestimonialCarousel() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const testimonial = testimonials[activeIndex];
-
-  function move(direction: -1 | 1) {
-    setActiveIndex(
-      (current) =>
-        (current + direction + testimonials.length) % testimonials.length,
-    );
-  }
-
   return (
-    <figure className="testimonial">
-      <span className="testimonial__quote-mark" aria-hidden="true">
-        “
-      </span>
-      <blockquote>{testimonial.quote}</blockquote>
-      <figcaption className="testimonial__person">
-        <button
-          className="testimonial__arrow"
-          type="button"
-          aria-label="Previous testimonial"
-          onClick={() => move(-1)}
-        >
-          <TestimonialArrowIcon direction="previous" />
-        </button>
-        <div className="testimonial__profile">
-          <Image
-            src={testimonial.image}
-            alt={testimonial.name}
-            width={160}
-            height={160}
-            className="testimonial__avatar"
-          />
-          <div className="testimonial__identity">
-            <strong>{testimonial.name}</strong>
-            <span>{testimonial.role}</span>
-          </div>
-        </div>
-        <button
-          className="testimonial__arrow"
-          type="button"
-          aria-label="Next testimonial"
-          onClick={() => move(1)}
-        >
-          <TestimonialArrowIcon direction="next" />
-        </button>
-      </figcaption>
-      <div className="testimonial__dots" aria-label="Choose a testimonial">
-        {testimonials.map((item, index) => (
-          <button
-            aria-label={`Show testimonial from ${item.name}`}
-            aria-current={index === activeIndex}
-            className={index === activeIndex ? "is-active" : ""}
-            key={item.name}
-            onClick={() => setActiveIndex(index)}
-            type="button"
-          />
-        ))}
-      </div>
-    </figure>
+    <FramedCarousel
+      items={testimonials.map((testimonial) => ({
+        description: testimonial.quote,
+        name: testimonial.name,
+        role: testimonial.role,
+        image: testimonial.image,
+      }))}
+      ariaLabel="testimonial"
+      className="testimonial"
+    />
   );
 }
 

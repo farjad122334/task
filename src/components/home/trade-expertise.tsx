@@ -1,4 +1,4 @@
-import { expertise, shippingMethods } from "./home-data";
+import { expertise, shippingMethods } from "../../lib/home-data";
 import { AssuranceIcon, PlaneIcon, ShippingIcon } from "./home-icons";
 
 export function TradeExpertise() {

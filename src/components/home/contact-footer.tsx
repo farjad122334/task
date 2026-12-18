@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowIcon } from "./arrow-icon";
+import { ArrowIcon } from "../ui/arrow-icon";
 import { QuoteForm } from "./home-interactions";
 import { PlaneIcon } from "./home-icons";
 
@@ -33,7 +33,8 @@ function ContactCountryFlag({ country }: { country: "uk" | "australia" }) {
         {country === "uk" ? (
           <><rect width="60" height="60" fill="#012169" /><path d="M-5-5 65 65M65-5-5 65" stroke="#fff" strokeWidth="16" /><path d="M-5-5 65 65M65-5-5 65" stroke="#c8102e" strokeWidth="7" /><path d="M30 0v60M0 30h60" stroke="#fff" strokeWidth="20" /><path d="M30 0v60M0 30h60" stroke="#c8102e" strokeWidth="10" /></>
         ) : (
-          <><rect width="60" height="60" fill="#012169" /><path d="M0 0 30 30M30 0 0 30" stroke="#fff" strokeWidth="7" /><path d="M0 0 30 30M30 0 0 30" stroke="#c8102e" strokeWidth="3" /><path d="M15 0v30M0 15h30" stroke="#fff" strokeWidth="9" /><path d="M15 0v30M0 15h30" stroke="#c8102e" strokeWidth="4" /><path d="m45 33 1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.5zM35 44l1.2 2.5 2.8.4-2 2 .5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-2 2.8-.4zM51 48l1 2.1 2.4.4-1.7 1.6.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.7-1.6 2.4-.4zM50 25l1 2.1 2.4.4-1.7 1.6.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.7-1.6 2.4-.4zM38 31l1 2.1 2.4.4-1.7 1.6.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.7-1.6 2.4-.4z" fill="#fff" /></>
+          <><rect width="60" height="60" fill="#012169" /><path d="M0 0 30 30M30 0 0 30" stroke="#fff" strokeWidth="7" /><path d="M0 0 30 30M30 0 0 30" stroke="#c8102e" strokeWidth="3" /><path d="M15 0v30M0 15h30" stroke="#fff" strokeWidth="9" /><path d="M15 0v30M0 15h30" stroke="#c8102e" strokeWidth="4" />
+          <path d="m45 33 1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.5zM35 44l1.2 2.5 2.8.4-2 2 .5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-2 2.8-.4zM51 48l1 2.1 2.4.4-1.7 1.6.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.7-1.6 2.4-.4zM50 25l1 2.1 2.4.4-1.7 1.6.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.7-1.6 2.4-.4zM38 31l1 2.1 2.4.4-1.7 1.6.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.7-1.6 2.4-.4z" fill="#fff" /></>
         )}
       </g>
     </svg>
